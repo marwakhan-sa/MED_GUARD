@@ -1,0 +1,17 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "medguard-21076",
+          "configurations": {
+            "web": "1:852146373903:web:52dd8d184e1492a2e3ea7a",
+            "windows": "1:852146373903:web:128c29e457cefb99e3ea7a"
+          }
+        }
+      }
+    }
+  }}
