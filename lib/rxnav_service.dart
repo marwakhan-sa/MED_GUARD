@@ -8,7 +8,6 @@ Future<dynamic> _getJson(String address) async {
   if (response.statusCode != 200) {
     throw Exception('Server error ${response.statusCode}');
   }
-  print('RxNav: ${response.body}'); // remove this line after testing
   return jsonDecode(response.body);
 }
 
@@ -33,4 +32,35 @@ Future<String?> findRxcui(String name) async {
   }
 
   return null;
+}
+// Turns an RxCUI into its active ingredient name(s), in lower case.
+// e.g. Advil 200 mg tablet -> ['ibuprofen'], Coumadin -> ['warfarin'].
+// A combination product returns several names.
+Future<List<String>> findIngredients(String rxcui) async {
+  final names = <String>{};
+
+  // If the RxCUI is already an ingredient, use its own name.
+  final props = await _getJson(
+    'https://rxnav.nlm.nih.gov/REST/rxcui/$rxcui/properties.json',
+  );
+  final p = props['properties'];
+  if (p != null && (p['tty'] == 'IN' || p['tty'] == 'PIN')) {
+    names.add(p['name'].toString().toLowerCase());
+  }
+
+  // Otherwise (brand name, tablet, ...) ask for the related ingredients.
+  if (names.isEmpty) {
+    final related = await _getJson(
+      'https://rxnav.nlm.nih.gov/REST/rxcui/$rxcui/related.json?tty=IN',
+    );
+    final groups = related['relatedGroup']?['conceptGroup'] ?? [];
+    for (final g in groups) {
+      if (g['tty'] != 'IN') continue;
+      for (final c in g['conceptProperties'] ?? []) {
+        names.add(c['name'].toString().toLowerCase());
+      }
+    }
+  }
+
+  return names.toList();
 }

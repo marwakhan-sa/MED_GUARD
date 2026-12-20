@@ -47,6 +47,12 @@ class ResultsScreen extends StatelessWidget {
                           ListTile(
                             contentPadding: EdgeInsets.zero,
                             title: Text(item.drugs),
+                            subtitle: item.detail.isEmpty
+                                ? null
+                                : Text(
+                                    item.detail,
+                                    style: Theme.of(context).textTheme.bodySmall,
+                                  ),
                             trailing: SeverityBadge(level: item.severity),
                           ),
                       ],

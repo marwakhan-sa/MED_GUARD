@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data.dart';
+import '../interaction_checker.dart';
 import '../medication_service.dart';
 import '../widgets.dart';
 import 'add_medication_screen.dart';
@@ -18,6 +19,7 @@ class _CheckerScreenState extends State<CheckerScreen> {
   final service = MedicationService();
   late final Stream<List<Medication>> medsStream = service.getMedications();
   String searchText = '';
+  bool checking = false; // true while the online check runs
 
   void showMessage(String text, {SnackBarAction? action}) {
     ScaffoldMessenger.of(context)
@@ -89,7 +91,18 @@ class _CheckerScreenState extends State<CheckerScreen> {
       showMessage('Add at least two medicines');
       return;
     }
-    final record = analyze(meds);
+    setState(() => checking = true);
+    final AnalysisRecord record;
+    try {
+      record = await analyze(meds); // RxNav + openFDA, see interaction_checker.dart
+    } catch (e) {
+      print('Check error: $e');
+      if (mounted) showMessage('Could not check interactions: $e');
+      return;
+    } finally {
+      if (mounted) setState(() => checking = false);
+    }
+    if (!mounted) return;
     history.insert(0, record); // saved in memory for the History screen
     Navigator.push(
       context,
@@ -113,8 +126,21 @@ class _CheckerScreenState extends State<CheckerScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
           child: FilledButton(
-            onPressed: checkInteractions,
-            child: const Text('Check Interactions'),
+            onPressed: checking ? null : checkInteractions,
+            child: checking
+                ? const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                      SizedBox(width: 12),
+                      Text('Checking FDA labels...'),
+                    ],
+                  )
+                : const Text('Check Interactions'),
           ),
         ),
       ),

@@ -42,8 +42,13 @@ class Medication {
 class Interaction {
   final String drugs;
   final String severity; // High / Moderate / Low
+  final String detail; // why it was flagged (e.g. a line of the FDA label)
 
-  const Interaction({required this.drugs, required this.severity});
+  const Interaction({
+    required this.drugs,
+    required this.severity,
+    this.detail = '',
+  });
 }
 
 // One saved medication check (shown on History and Results screens).
@@ -130,23 +135,45 @@ final List<AnalysisRecord> history = [
 ];
 
 // ---------------------------------------------------------------------------
-// Tiny offline "interaction engine" so results depend on what the user entered.
-// (Assignment 4 can replace this with the real RxNav / Gemini API.)
+// Offline backup list. The real check (RxNav + openFDA) is in
+// interaction_checker.dart; this list is only used when a medicine could not
+// be looked up online, and as a minimum for these well-known pairs.
 // ---------------------------------------------------------------------------
 
-const List<(String, String, String)> _knownPairs = [
+const List<(String, String, String)> knownPairs = [
   ('warfarin', 'aspirin', 'High'),
   ('warfarin', 'ibuprofen', 'High'),
   ('aspirin', 'ibuprofen', 'Moderate'),
   ('lisinopril', 'ibuprofen', 'Moderate'),
-  ('tramadol', 'xanax', 'Moderate'),
+  ('tramadol', 'alprazolam', 'Moderate'),
   ('tramadol', 'sertraline', 'Moderate'),
   ('sertraline', 'aspirin', 'Moderate'),
 ];
 
-String _title(String s) => s[0].toUpperCase() + s.substring(1);
+// A few brand names, so the offline list still works without internet.
+const Map<String, String> offlineBrandNames = {
+  'xanax': 'alprazolam',
+  'advil': 'ibuprofen',
+  'motrin': 'ibuprofen',
+  'coumadin': 'warfarin',
+  'jantoven': 'warfarin',
+  'zoloft': 'sertraline',
+  'ultram': 'tramadol',
+  'zestril': 'lisinopril',
+  'prinivil': 'lisinopril',
+  'glucophage': 'metformin',
+  'lipitor': 'atorvastatin',
+};
 
-String _formatNow() {
+// Severity of a pair in the offline list, or null if it is not listed.
+String? offlineSeverity(String a, String b) {
+  for (final p in knownPairs) {
+    if ((p.$1 == a && p.$2 == b) || (p.$1 == b && p.$2 == a)) return p.$3;
+  }
+  return null;
+}
+
+String formatNow() {
   final n = DateTime.now();
   const months = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -157,49 +184,4 @@ String _formatNow() {
   final ap = n.hour >= 12 ? 'PM' : 'AM';
   return '${months[n.month - 1]} ${n.day}, ${n.year} · '
       '${h12.toString().padLeft(2, '0')}:$mm $ap';
-}
-
-AnalysisRecord analyze(List<Medication> meds) {
-  final names = meds.map((m) => m.name.trim().toLowerCase()).toSet();
-  final found = <Interaction>[];
-
-  for (final p in _knownPairs) {
-    if (names.contains(p.$1) && names.contains(p.$2)) {
-      found.add(Interaction(
-        drugs: '${_title(p.$1)} + ${_title(p.$2)}',
-        severity: p.$3,
-      ));
-    }
-  }
-
-  String severity = 'Low';
-  if (found.any((i) => i.severity == 'High')) {
-    severity = 'High';
-  } else if (found.isNotEmpty) {
-    severity = 'Moderate';
-  }
-
-  final String summary;
-  if (found.isEmpty) {
-    summary =
-        'No known interactions were found between these ${meds.length} medicines in the sample database. Always confirm with a pharmacist.';
-  } else {
-    summary =
-        '${found.length} interaction(s) found among ${meds.length} medicines. The highest risk level is $severity, so please review the combination with a doctor.';
-  }
-
-  final questions = <String>[
-    'Is it safe to keep taking all of these medicines together?',
-    'Are there safer alternatives for any of the medicines flagged above?',
-    'What warning signs should we watch for at home?',
-  ];
-
-  return AnalysisRecord(
-    date: _formatNow(),
-    severity: severity,
-    medications: List.unmodifiable(meds),
-    summary: summary,
-    interactions: found,
-    questions: questions,
-  );
 }
