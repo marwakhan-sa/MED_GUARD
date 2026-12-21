@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "852146373903",
+    "project_id": "medguard-21076",
+    "storage_bucket": "medguard-21076.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:852146373903:android:3393460ab7b7d8c3e3ea7a",
+        "android_client_info": {
+          "package_name": "com.medguard.medguard_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgL73PvlnmhLNm97KkZ_7L53FufBzQ9lo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

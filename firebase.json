@@ -1,17 +1,1 @@
-{
-  "firestore": {
-    "rules": "firestore.rules"
-  },
-  "flutter": {
-    "platforms": {
-      "dart": {
-        "lib/firebase_options.dart": {
-          "projectId": "medguard-21076",
-          "configurations": {
-            "web": "1:852146373903:web:52dd8d184e1492a2e3ea7a",
-            "windows": "1:852146373903:web:128c29e457cefb99e3ea7a"
-          }
-        }
-      }
-    }
-  }}
+{"firestore":{"rules":"firestore.rules"},"flutter":{"platforms":{"dart":{"lib/firebase_options.dart":{"projectId":"medguard-21076","configurations":{"android":"1:852146373903:android:3393460ab7b7d8c3e3ea7a","ios":"1:852146373903:ios:59b22db9d6559017e3ea7a","web":"1:852146373903:web:52dd8d184e1492a2e3ea7a"}}},"android":{"default":{"projectId":"medguard-21076","appId":"1:852146373903:android:3393460ab7b7d8c3e3ea7a","fileOutput":"android/app/google-services.json"}}}}}
