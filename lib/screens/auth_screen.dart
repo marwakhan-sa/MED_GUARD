@@ -3,7 +3,6 @@ import '../widgets.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'signup_screen.dart';
 
-// Sign In screen with Form validation, backed by Firebase Authentication.
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
 
@@ -38,7 +37,6 @@ class _AuthScreenState extends State<AuthScreen> {
     return null;
   }
 
-  // Turn a Firebase error code into a friendly message.
   String errorText(FirebaseAuthException e) {
     switch (e.code) {
       case 'invalid-email':
@@ -71,7 +69,6 @@ class _AuthScreenState extends State<AuthScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Signed in successfully')),
       );
-      // Remove Landing + Auth from the stack so Back cannot return to login.
       Navigator.pushNamedAndRemoveUntil(
         context,
         '/dashboard',

@@ -3,9 +3,8 @@ import '../widgets.dart';
 import '../data.dart';
 import '../rxnav_service.dart';
 
-// Add (or Edit) form. Returns the Medication with Navigator.pop(context, value).
 class AddMedicationScreen extends StatefulWidget {
-  final Medication? existing; // null = Add, not null = Edit
+  final Medication? existing; 
 
   const AddMedicationScreen({super.key, this.existing});
 
@@ -44,7 +43,6 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
     super.dispose();
   }
 
-  // Required + only letters, digits, spaces or hyphens.
   String? validateName(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return 'Medicine name is required';
@@ -55,7 +53,6 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
     return null;
   }
 
-  // Required + format like "5 mg", "0.5 mg", "10 ml".
   String? validateDosage(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return 'Dosage is required';
@@ -72,7 +69,6 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
     return null;
   }
 
-  // Optional, but if given it must be a number between 1 and 99999999.
   String? validateRxcui(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return null;
@@ -88,7 +84,6 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
       ..showSnackBar(SnackBar(content: Text(text)));
   }
 
-  // Ask the RxNav API for the RxCUI of the typed medicine name
   Future<void> lookupRxcui() async {
     final name = nameController.text.trim();
     if (name.isEmpty) {
@@ -119,7 +114,6 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
 
     var rx = rxcuiController.text.trim();
 
-    // no RxCUI typed: try to find it automatically, otherwise keep N/A
     if (rx.isEmpty) {
       setState(() => searching = true);
       try {
@@ -138,7 +132,6 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
       frequency: frequencyController.text.trim(),
       rxcui: rx.isEmpty ? 'N/A' : rx,
     );
-    // Send the new object back to the previous screen.
     Navigator.pop(context, med);
   }
 

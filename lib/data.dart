@@ -1,12 +1,5 @@
-// All the sample data and entity classes of the app live in this file.
-// Assignment 3: data is kept in memory (Lists of entity objects).
-
-// ---------------------------------------------------------------------------
-// Entity classes
-// ---------------------------------------------------------------------------
-
 class Medication {
-  final String? id; // Firestore document id (null for dummy data)
+  final String? id;
   final String name;
   final String dosage;
   final String frequency;
@@ -20,7 +13,6 @@ class Medication {
     required this.rxcui,
   });
 
-  // Object -> Map (for Firestore)
   Map<String, dynamic> toMap() => {
         'name': name,
         'dosage': dosage,
@@ -28,7 +20,7 @@ class Medication {
         'rxcui': rxcui,
       };
 
-  // Map -> Object (the id comes from the Firestore document)
+
   factory Medication.fromMap(Map<String, dynamic> map, {String? id}) =>
       Medication(
         id: id,
@@ -41,8 +33,8 @@ class Medication {
 
 class Interaction {
   final String drugs;
-  final String severity; // High / Moderate / Low
-  final String detail; // why it was flagged (e.g. a line of the FDA label)
+  final String severity; 
+  final String detail; 
 
   const Interaction({
     required this.drugs,
@@ -51,7 +43,6 @@ class Interaction {
   });
 }
 
-// One saved medication check (shown on History and Results screens).
 class AnalysisRecord {
   final String date;
   final String severity;
@@ -70,10 +61,6 @@ class AnalysisRecord {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Dummy data
-// ---------------------------------------------------------------------------
-
 const List<Medication> cardioMeds = [
   Medication(name: 'Warfarin', dosage: '5 mg', frequency: 'Once daily', rxcui: '11289'),
   Medication(name: 'Aspirin', dosage: '81 mg', frequency: 'Once daily', rxcui: '1191'),
@@ -87,7 +74,6 @@ const List<Medication> neuroMeds = [
   Medication(name: 'Sertraline', dosage: '50 mg', frequency: 'Once daily', rxcui: '36437'),
 ];
 
-// Main list of the Medication Checker screen: 6 dummy objects (>= 5).
 final List<Medication> sampleMeds = [
   const Medication(name: 'Warfarin', dosage: '5 mg', frequency: 'Once daily', rxcui: '11289'),
   const Medication(name: 'Aspirin', dosage: '81 mg', frequency: 'Once daily', rxcui: '1191'),
@@ -97,7 +83,6 @@ final List<Medication> sampleMeds = [
   const Medication(name: 'Atorvastatin', dosage: '20 mg', frequency: 'Once daily', rxcui: '83367'),
 ];
 
-// Analysis history: 2 dummy records, new checks are inserted at index 0.
 final List<AnalysisRecord> history = [
   const AnalysisRecord(
     date: 'Oct 14, 2026 · 09:24 AM',
@@ -134,12 +119,6 @@ final List<AnalysisRecord> history = [
   ),
 ];
 
-// ---------------------------------------------------------------------------
-// Offline backup list. The real check (RxNav + openFDA) is in
-// interaction_checker.dart; this list is only used when a medicine could not
-// be looked up online, and as a minimum for these well-known pairs.
-// ---------------------------------------------------------------------------
-
 const List<(String, String, String)> knownPairs = [
   ('warfarin', 'aspirin', 'High'),
   ('warfarin', 'ibuprofen', 'High'),
@@ -150,7 +129,6 @@ const List<(String, String, String)> knownPairs = [
   ('sertraline', 'aspirin', 'Moderate'),
 ];
 
-// A few brand names, so the offline list still works without internet.
 const Map<String, String> offlineBrandNames = {
   'xanax': 'alprazolam',
   'advil': 'ibuprofen',
@@ -165,7 +143,6 @@ const Map<String, String> offlineBrandNames = {
   'lipitor': 'atorvastatin',
 };
 
-// Severity of a pair in the offline list, or null if it is not listed.
 String? offlineSeverity(String a, String b) {
   for (final p in knownPairs) {
     if ((p.$1 == a && p.$2 == b) || (p.$1 == b && p.$2 == a)) return p.$3;

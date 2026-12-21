@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'data.dart';
 
-// UI helpers only: a background gradient, content width, and local photos.
 Widget medicalPage(Widget child) {
   return DecoratedBox(
     decoration: const BoxDecoration(
@@ -26,7 +25,6 @@ Widget medicalContent(Widget child, {double maxWidth = 720}) {
   );
 }
 
-// Consistent, full-width medical banner on every screen.
 Widget medicalPhoto(String asset) {
   return ClipRRect(
     borderRadius: BorderRadius.circular(18),
@@ -41,7 +39,6 @@ Widget medicalPhoto(String asset) {
   );
 }
 
-// Round medicine picture. If heroTag is given it flies to the detail screen.
 class MedicineAvatar extends StatelessWidget {
   final String? heroTag;
   final double radius;
@@ -60,7 +57,6 @@ class MedicineAvatar extends StatelessWidget {
   }
 }
 
-// A card showing one medicine. Remove button / tap / hero are all optional.
 class MedicationCard extends StatelessWidget {
   final Medication medication;
   final String? heroTag;
@@ -101,7 +97,6 @@ class MedicationCard extends StatelessWidget {
   }
 }
 
-// A small coloured label: High = red, Moderate = orange, anything else = green.
 class SeverityBadge extends StatelessWidget {
   final String level;
 
@@ -133,7 +128,6 @@ class SeverityBadge extends StatelessWidget {
   }
 }
 
-// A card with a title and some content, used on the results screen.
 class SectionCard extends StatelessWidget {
   final String title;
   final Widget child;
@@ -161,26 +155,22 @@ class SectionCard extends StatelessWidget {
   }
 }
 
-// The side menu used to move between the main sections of the app.
-// Uses named routes (see main.dart) so the back stack stays clean.
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
 
   void goTo(BuildContext context, String route) {
     final nav = Navigator.of(context);
     final current = ModalRoute.of(context)?.settings.name;
-    nav.pop(); // close the drawer
+    nav.pop(); 
     if (current == route) return;
 
     if (route == '/dashboard') {
       nav.pushNamedAndRemoveUntil(route, (r) => false);
     } else {
-      // Keep Dashboard at the bottom so Back always returns Home.
       nav.pushNamedAndRemoveUntil(route, ModalRoute.withName('/dashboard'));
     }
   }
 
-  // Clear every screen so Back cannot return to the logged-in screens.
   Future<void> signOut(BuildContext context) async {
     final nav = Navigator.of(context);
     await FirebaseAuth.instance.signOut();

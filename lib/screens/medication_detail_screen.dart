@@ -3,8 +3,6 @@ import '../data.dart';
 import '../widgets.dart';
 import 'add_medication_screen.dart';
 
-// Detail screen: receives the selected Medication through its constructor.
-// Pops with: an edited Medication (edit) or the String 'delete' (delete).
 class MedicationDetailScreen extends StatelessWidget {
   final Medication medication;
   final String heroTag;

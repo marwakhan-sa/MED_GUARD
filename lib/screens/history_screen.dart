@@ -3,7 +3,6 @@ import '../data.dart';
 import '../widgets.dart';
 import 'results_screen.dart';
 
-// ListView.builder of saved analyses. Swipe an item to delete it.
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
 

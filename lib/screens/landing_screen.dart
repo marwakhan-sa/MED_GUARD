@@ -7,7 +7,6 @@ class LandingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A list of records: (icon, title, text)
     final steps = [
       (
         Icons.search,

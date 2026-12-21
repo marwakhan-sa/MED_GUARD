@@ -4,7 +4,6 @@ import '../data.dart';
 import '../widgets.dart';
 import 'results_screen.dart';
 
-// The first screen the user sees after logging in.
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -13,8 +12,6 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  // Open a named route, then refresh this screen when the user comes back
-  // (a new analysis may have been added to history).
   void open(String route) {
     Navigator.pushNamed(context, route).then((_) {
       if (mounted) setState(() {});

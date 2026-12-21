@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../data.dart';
 import '../widgets.dart';
 
-// Receives the selected AnalysisRecord through its constructor.
 class ResultsScreen extends StatelessWidget {
   final AnalysisRecord record;
 

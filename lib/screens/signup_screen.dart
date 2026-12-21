@@ -3,8 +3,6 @@ import '../widgets.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-// Sign Up screen: 6 validated fields. Creates the account with Firebase Auth
-// and saves the caregiver profile in Cloud Firestore (users/{uid}).
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
@@ -54,7 +52,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return null;
   }
 
-  // 10 to 13 digits, optional leading +, spaces and dashes allowed.
   String? validatePhone(String? value) {
     final v = (value ?? '').replaceAll(RegExp(r'[\s-]'), '');
     if (v.isEmpty) return 'Phone number is required';
@@ -64,7 +61,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return null;
   }
 
-  // Number range: 18 to 100.
   String? validateAge(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return 'Age is required';
@@ -126,7 +122,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
     setState(() => loading = true);
     try {
-      // 1. Create the account in Firebase Authentication.
       final cred = await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: emailController.text.trim(),
         password: passwordController.text,
@@ -134,7 +129,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
       final user = cred.user!;
       await user.updateDisplayName(nameController.text.trim());
 
-      // 2. Save the profile in Cloud Firestore (never store the password).
       bool profileSaved = true;
       try {
         await FirebaseFirestore.instance.collection('users').doc(user.uid).set({

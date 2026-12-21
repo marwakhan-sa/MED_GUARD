@@ -7,7 +7,6 @@ import 'add_medication_screen.dart';
 import 'medication_detail_screen.dart';
 import 'results_screen.dart';
 
-// Main list screen: medicines are saved in Cloud Firestore (add / edit / delete).
 class CheckerScreen extends StatefulWidget {
   const CheckerScreen({super.key});
 
@@ -19,7 +18,7 @@ class _CheckerScreenState extends State<CheckerScreen> {
   final service = MedicationService();
   late final Stream<List<Medication>> medsStream = service.getMedications();
   String searchText = '';
-  bool checking = false; // true while the online check runs
+  bool checking = false; 
 
   void showMessage(String text, {SnackBarAction? action}) {
     ScaffoldMessenger.of(context)
@@ -27,7 +26,6 @@ class _CheckerScreenState extends State<CheckerScreen> {
       ..showSnackBar(SnackBar(content: Text(text), action: action));
   }
 
-  // Runs a Firestore action, then shows a message (or an error message)
   Future<void> run(
     Future<void> action,
     String message, {
@@ -53,7 +51,7 @@ class _CheckerScreenState extends State<CheckerScreen> {
     run(service.addMedication(result), '${result.name} added');
   }
 
-  // The detail screen sends back an edited Medication or the word 'delete'
+
   Future<void> openDetail(Medication med) async {
     final result = await Navigator.push<Object>(
       context,
@@ -94,7 +92,7 @@ class _CheckerScreenState extends State<CheckerScreen> {
     setState(() => checking = true);
     final AnalysisRecord record;
     try {
-      record = await analyze(meds); // RxNav + openFDA, see interaction_checker.dart
+      record = await analyze(meds); 
     } catch (e) {
       print('Check error: $e');
       if (mounted) showMessage('Could not check interactions: $e');
@@ -103,7 +101,7 @@ class _CheckerScreenState extends State<CheckerScreen> {
       if (mounted) setState(() => checking = false);
     }
     if (!mounted) return;
-    history.insert(0, record); // saved in memory for the History screen
+    history.insert(0, record); 
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => ResultsScreen(record: record)),

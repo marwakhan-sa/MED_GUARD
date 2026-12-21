@@ -2,20 +2,6 @@ import 'data.dart';
 import 'openfda_service.dart';
 import 'rxnav_service.dart';
 
-// Checks a list of medicines for interactions, for free:
-//  1. RxNav turns each typed name (Advil, "Warfarin 5mg", Coumadin...) into
-//     its active ingredient(s): ibuprofen, warfarin...
-//  2. openFDA gives the official FDA label of each ingredient. If drug A's
-//     label mentions drug B (or B's drug class) in its interactions,
-//     warnings or contraindications, the pair is flagged.
-//  3. The severity comes from where and how the label mentions it.
-//  4. The offline list in data.dart is used when there is no internet.
-//
-// This reads label text, so it is a helper, not a medical database:
-// the results screen always tells the user to confirm with a pharmacist.
-
-// Drug classes that labels often name instead of each drug.
-// e.g. the warfarin label warns about "NSAIDs", not "ibuprofen".
 const Map<String, List<String>> _drugClasses = {
   'ibuprofen': ['nsaids', 'nsaid', 'nonsteroidal anti-inflammatory'],
   'naproxen': ['nsaids', 'nsaid', 'nonsteroidal anti-inflammatory'],
@@ -58,7 +44,6 @@ const Map<String, List<String>> _drugClasses = {
   'hydrochlorothiazide': ['thiazide diuretics', 'diuretics'],
 };
 
-// Words that make an interaction serious.
 const List<String> _highWords = [
   'contraindicated', 'do not use', 'do not administer', 'should not be used',
   'avoid', 'fatal', 'life-threatening', 'death', 'serious bleeding',
@@ -67,13 +52,11 @@ const List<String> _highWords = [
   'hyperkalemia',
 ];
 
-// Words that mean "be careful / monitor".
 const List<String> _moderateWords = [
   'monitor', 'caution', 'increase', 'decrease', 'reduce', 'adjust',
   'risk', 'potentiate', 'enhance', 'elevat', 'impair', 'diminish',
 ];
 
-// Sentences that say there is NO interaction.
 const List<String> _noEffectWords = [
   'no clinically', 'not clinically', 'no significant', 'did not',
   'does not affect', 'no effect', 'no dose adjustment', 'not expected',
@@ -84,27 +67,24 @@ const _rank = {'Low': 0, 'Moderate': 1, 'High': 2};
 
 class _Drug {
   final Medication med;
-  final List<String> ingredients; // lower case generic names
-  final Map<String, DrugLabel> labels; // ingredient -> FDA label
-  final bool offline; // true if the online lookup failed
+  final List<String> ingredients;
+  final Map<String, DrugLabel> labels; 
+  final bool offline;
 
   _Drug(this.med, this.ingredients, this.labels, this.offline);
 
-  // Words to look for in another drug's label.
   List<String> get specificTerms => ingredients;
   List<String> get classTerms => {
         for (final i in ingredients) ...?_drugClasses[i],
       }.toList();
 }
 
-// A mention of one drug found in another drug's label.
 class _Finding {
   final String severity;
   final String detail;
   const _Finding(this.severity, this.detail);
 }
 
-// "Warfarin 5mg tablet" -> "warfarin" (used when RxNav can't be reached)
 String _plainName(String name) {
   final words = name
       .toLowerCase()
@@ -139,7 +119,6 @@ Future<_Drug> _lookUp(Medication med) async {
   }
 }
 
-// Looks for any of [terms] in [text]; returns the strongest sentence found.
 _Finding? _search(String text, List<String> terms, {required bool serious}) {
   if (text.isEmpty || terms.isEmpty) return null;
   final pattern = RegExp(
@@ -168,7 +147,6 @@ _Finding? _search(String text, List<String> terms, {required bool serious}) {
   return best;
 }
 
-// Keeps about 200 characters of the sentence around the matched word.
 String _shorten(String s, int at) {
   if (s.length <= 220) return s.replaceAll(RegExp(r'\s+'), ' ').trim();
   final start = (at - 100).clamp(0, s.length);
@@ -177,7 +155,6 @@ String _shorten(String s, int at) {
   return '${start > 0 ? '...' : ''}$part${end < s.length ? '...' : ''}';
 }
 
-// Does drug [a]'s label mention drug [b]?
 _Finding? _checkLabel(_Drug a, _Drug b) {
   _Finding? best;
   void keep(_Finding? f, String source) {
@@ -190,8 +167,6 @@ _Finding? _checkLabel(_Drug a, _Drug b) {
   for (final entry in a.labels.entries) {
     final label = entry.value;
     final source = 'FDA label of ${entry.key}';
-    // A label talks a lot about its own class ("NSAIDs, including
-    // ibuprofen, can cause bleeding"), so skip the classes a shares with b.
     final otherClasses =
         b.classTerms.where((t) => !a.classTerms.contains(t)).toList();
     for (final terms in [b.specificTerms, otherClasses]) {
@@ -206,7 +181,6 @@ _Finding? _checkLabel(_Drug a, _Drug b) {
 Interaction? _checkPair(_Drug a, _Drug b) {
   final name = '${a.med.name} + ${b.med.name}';
 
-  // Same ingredient twice (e.g. Advil and Ibuprofen) = double dose.
   final same = a.ingredients.where(b.ingredients.contains).toList();
   if (same.isNotEmpty) {
     return Interaction(
@@ -218,7 +192,6 @@ Interaction? _checkPair(_Drug a, _Drug b) {
 
   _Finding? best;
 
-  // Two drugs of the same class (e.g. two NSAIDs) add up their side effects.
   final sharedClass = a.classTerms.where(b.classTerms.contains).toList();
   if (sharedClass.isNotEmpty) {
     best = _Finding('Moderate',
@@ -232,7 +205,6 @@ Interaction? _checkPair(_Drug a, _Drug b) {
     }
   }
 
-  // The offline list is a minimum for well-known pairs.
   for (final x in a.ingredients) {
     for (final y in b.ingredients) {
       final s = offlineSeverity(x, y);
@@ -246,7 +218,6 @@ Interaction? _checkPair(_Drug a, _Drug b) {
   return Interaction(drugs: name, severity: best.severity, detail: best.detail);
 }
 
-// The check used by the "Check Interactions" button.
 Future<AnalysisRecord> analyze(List<Medication> meds) async {
   final drugs = await Future.wait(meds.map(_lookUp));
 
