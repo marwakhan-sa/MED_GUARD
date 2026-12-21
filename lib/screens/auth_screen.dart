@@ -96,7 +96,7 @@ class _AuthScreenState extends State<AuthScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                medicalPhoto('assets/images/medication_water_hd.png'),
+                medicalPhoto('assets/images/medication_water_hd.webp'),
                 const SizedBox(height: 16),
                 const Text(
                   'Welcome to MedGuard',

@@ -44,7 +44,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             if (MediaQuery.sizeOf(context).height > 450)
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                child: medicalPhoto('assets/images/clinical_report.png'),
+                child: medicalPhoto('assets/images/clinical_report.webp'),
               ),
             Expanded(
               child: history.isEmpty

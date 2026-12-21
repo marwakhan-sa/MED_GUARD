@@ -173,7 +173,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                medicalPhoto('assets/images/healthcare_photo.png'),
+                medicalPhoto('assets/images/healthcare_photo.webp'),
                 const SizedBox(height: 20),
                 const Text(
                   'Create your account',

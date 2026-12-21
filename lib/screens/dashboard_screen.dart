@@ -30,7 +30,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            medicalPhoto('assets/images/blue_pharmacy_hd.png'),
+            medicalPhoto('assets/images/blue_pharmacy_hd.webp'),
             const SizedBox(height: 16),
             Text(
               name.isEmpty ? 'Welcome back!' : 'Welcome back, $name!',

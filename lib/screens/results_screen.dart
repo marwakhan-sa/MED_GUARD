@@ -15,7 +15,7 @@ class ResultsScreen extends StatelessWidget {
         ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            medicalPhoto('assets/images/clinical_report.png'),
+            medicalPhoto('assets/images/clinical_report.webp'),
             const SizedBox(height: 16),
             Row(
               children: [

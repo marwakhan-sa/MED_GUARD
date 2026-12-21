@@ -149,7 +149,7 @@ class _CheckerScreenState extends State<CheckerScreen> {
                 MediaQuery.sizeOf(context).height > 550)
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                child: medicalPhoto('assets/images/capsule_banner_hd.png'),
+                child: medicalPhoto('assets/images/capsule_banner_hd.webp'),
               ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),

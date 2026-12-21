@@ -83,7 +83,7 @@ class LandingScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              medicalPhoto('assets/images/capsule_banner_hd.png'),
+              medicalPhoto('assets/images/capsule_banner_hd.webp'),
               const SizedBox(height: 20),
               const Text(
                 'Protect Your Loved Ones From Dangerous Drug Interactions',

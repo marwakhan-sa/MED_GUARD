@@ -147,7 +147,7 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                medicalPhoto('assets/images/care_kit.png'),
+                medicalPhoto('assets/images/care_kit.webp'),
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: nameController,

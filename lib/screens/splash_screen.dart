@@ -44,7 +44,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
-                medicalPhoto('assets/images/blue_pharmacy_hd.png'),
+                medicalPhoto('assets/images/blue_pharmacy_hd.webp'),
                 const SizedBox(height: 24),
                 const CircularProgressIndicator(),
                 const SizedBox(height: 24),

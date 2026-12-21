@@ -70,7 +70,7 @@ class MedicationDetailScreen extends StatelessWidget {
         ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            medicalPhoto('assets/images/medicine_label.png'),
+            medicalPhoto('assets/images/medicine_label.webp'),
             const SizedBox(height: 16),
             Center(child: MedicineAvatar(heroTag: heroTag, radius: 60)),
             const SizedBox(height: 16),
